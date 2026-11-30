@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, ChevronRight, CheckCircle2, MapPin, Phone, ExternalLink } from 'lucide-react';
+import { Star, ChevronRight, CheckCircle2, MapPin, Phone, ExternalLink, Play } from 'lucide-react';
 import SEO from '../components/SEO';
 import { SERVICES, TESTIMONIALS, OFFICE_LOCATIONS, APPOINTMENT_URL, CASTLE_CONNOLLY_URL, CONDITION_PAGES, CONTACT_INFO } from '../constants';
 import MediaCarousel from '../components/MediaCarousel';
@@ -76,13 +76,18 @@ const Home: React.FC = () => {
                   className="block"
                   imgClassName="w-full h-auto rounded-xl shadow-[0_16px_40px_-12px_rgba(0,0,0,0.55)]"
                 />
-                <div className="mt-4 flex justify-center">
+                <div className="mt-4 flex justify-center px-0.5">
                   <Link
                     to="/media#monsters-inside-me"
-                    className="group inline-flex max-w-full items-center justify-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1.5 text-center text-xs leading-snug text-navy-100 ring-1 ring-white/15 transition-colors hover:bg-white/[0.12] hover:text-white"
+                    className="press-pill group relative inline-flex max-w-full items-center justify-center gap-1.5 rounded-full bg-teal-300 px-2.5 py-1.5 text-[0.75rem] font-semibold leading-none tracking-tight text-navy-800 shadow-[0_8px_18px_-6px_rgba(127,209,199,0.9)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 min-[390px]:gap-2 min-[390px]:px-3 min-[390px]:text-[0.875rem] sm:px-3.5 sm:py-2 sm:text-[0.9375rem]"
                   >
-                    <span>As seen on Discovery&rsquo;s Monsters Inside Me</span>
-                    <ChevronRight size={14} className="shrink-0 text-teal-300/90 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true">
+                      <span className="press-pill-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                    </span>
+                    <span className="relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-navy-800 text-teal-300 min-[390px]:h-[1.125rem] min-[390px]:w-[1.125rem] sm:h-5 sm:w-5" aria-hidden="true">
+                      <Play size={9} fill="currentColor" className="ml-px min-[390px]:h-2.5 min-[390px]:w-2.5" />
+                    </span>
+                    <span className="relative whitespace-nowrap">As seen on Discovery&rsquo;s Monsters Inside Me</span>
                   </Link>
                 </div>
               </div>
