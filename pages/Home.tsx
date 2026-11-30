@@ -50,6 +50,19 @@ const Home: React.FC = () => {
 
   return (
     <div className="flex flex-col">
+      <Link
+        to="/media#monsters-inside-me"
+        className="group block bg-sand border-b border-sand-200 hover:bg-sand-200 transition-colors"
+      >
+        <Container className="py-3 sm:py-3.5">
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center leading-snug">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">As seen on</span>
+            <span className="font-serif text-base sm:text-lg font-semibold text-navy-800">Discovery&rsquo;s Monsters Inside Me</span>
+            <ChevronRight size={18} className="text-teal-700 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </p>
+        </Container>
+      </Link>
+
       <SEO
         title={"Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli, MD | Spine Surgeon, NJ & Staten Island"}
         description={HOME_DESCRIPTION}
