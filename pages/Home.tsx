@@ -2,224 +2,60 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Star, ChevronRight, CheckCircle2, MapPin, Phone, ExternalLink } from 'lucide-react';
 import SEO from '../components/SEO';
-import { SERVICES, TESTIMONIALS, OFFICE_LOCATIONS, APPOINTMENT_URL, CASTLE_CONNOLLY_URL, SOCIAL_LINKS } from '../constants';
+import { SERVICES, TESTIMONIALS, OFFICE_LOCATIONS, APPOINTMENT_URL, CASTLE_CONNOLLY_URL, CONDITION_PAGES, CONTACT_INFO } from '../constants';
 import MediaCarousel from '../components/MediaCarousel';
 import CredentialsBadges from '../components/CredentialsBadges';
 import SocialButtons from '../components/SocialButtons';
 import { Container, ButtonLink, Eyebrow, SectionHeading, Picture } from '../components/ui';
+import { faqLd, physicianLd, practiceLd, websiteLd, SITE_URL } from '../components/schema';
 
-const SITE_URL = 'https://rasouli-md.com';
+const HOME_DESCRIPTION = "Board-certified spine surgeon Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli treats complex and minimally invasive spine conditions in Paramus, NJ and Staten Island, New York.";
 
-const clinicLocations = OFFICE_LOCATIONS.map((loc) => ({
-  "@type": "MedicalClinic",
-  "name": `NeuroSpine Plus - ${loc.city}`,
-  ...(loc.url.includes('neurospineplus.com') ? { "url": loc.url } : {}),
-  "telephone": "+1-201-399-3388",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": loc.street,
-    "addressLocality": loc.locality,
-    "addressRegion": loc.state,
-    "postalCode": loc.postalCode,
-    "addressCountry": "US"
-  }
-}));
+const HOME_FAQS = [
+  {
+    question: "Where does Dr.\u00A0Rasouli see patients?",
+    answer: "Dr.\u00A0Rasouli practices with NeuroSpine Plus and sees patients at offices in Paramus, North Bergen, Jersey City, and Edison, New Jersey, and on Staten Island, New York. His hospital affiliations are Hudson Regional Hospital in Secaucus, NJ and Bayonne Medical Center in Bayonne, NJ.",
+  },
+  {
+    question: "Does Dr.\u00A0Rasouli perform minimally invasive or robotic spine surgery?",
+    answer: "Yes. Dr.\u00A0Rasouli specializes in robotic-assisted, minimally invasive, and complex spinal deformity surgery. Minimally invasive techniques, including endoscopic spine surgery, use smaller incisions for faster recovery, less pain, and reduced tissue damage.",
+  },
+  {
+    question: "How can I get a second opinion or schedule a consultation?",
+    answer: `Dr.\u00A0Rasouli welcomes second opinion consultations and believes informed patients make the best decisions about their care. Call ${CONTACT_INFO.phone} or request an appointment at neurospineplus.com/contact-us. Please bring your recent imaging to your appointment.`,
+  },
+];
+
+function renderFaqAnswer(text: string): React.ReactNode {
+  const phone = CONTACT_INFO.phone;
+  const site = 'neurospineplus.com/contact-us';
+  const pattern = new RegExp(`(${phone.replace(/[()]/g, '\\$&')}|${site.replace(/\./g, '\\.')})`, 'g');
+  const parts = text.split(pattern);
+  return parts.map((part, index) => {
+    if (part === phone) {
+      return <a key={index} href={CONTACT_INFO.phoneTel} className="font-semibold text-navy-800 hover:text-teal-700">{part}</a>;
+    }
+    if (part === site) {
+      return <a key={index} href={APPOINTMENT_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-navy-800">{part}</a>;
+    }
+    return <React.Fragment key={index}>{part}</React.Fragment>;
+  });
+}
 
 const Home: React.FC = () => {
-  const physicianSchema = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Physician",
-    "@id": `${SITE_URL}/#physician`,
-    "name": "Dr. Jonathan J. Rasouli, MD",
-    "image": `${SITE_URL}/images/dr-rasouli-headshot-2026.jpg`,
-    "description": "Board-certified, fellowship-trained spinal neurosurgeon specializing in complex spinal deformity, minimally invasive surgery, and robotic-assisted spine procedures.",
-    "url": SITE_URL,
-    "telephone": "+1-201-399-3388",
-    "medicalSpecialty": [
-      "https://schema.org/Neurology",
-      {
-        "@type": "MedicalSpecialty",
-        "name": "Spinal Neurosurgery"
-      },
-      {
-        "@type": "MedicalSpecialty", 
-        "name": "Complex Spinal Deformity Surgery"
-      }
-    ],
-    "knowsAbout": [
-      "Complex Spinal Deformity",
-      "Adult Scoliosis",
-      "Minimally Invasive Spine Surgery",
-      "Robotic-Assisted Spine Surgery",
-      "Spinal Tumors",
-      "Spinal Trauma",
-      "Cervical Spine Surgery",
-      "Lumbar Fusion",
-      "Artificial Disc Replacement",
-      "Neurocritical Care"
-    ],
-    "alumniOf": [
-      {
-        "@type": "EducationalOrganization",
-        "name": "Cleveland Clinic Foundation",
-        "description": "Complex Spinal Surgery Fellowship"
-      },
-      {
-        "@type": "EducationalOrganization",
-        "name": "The Mount Sinai Hospital",
-        "description": "Neurological Surgery Residency"
-      },
-      {
-        "@type": "EducationalOrganization",
-        "name": "Albert Einstein College of Medicine",
-        "description": "Doctor of Medicine (M.D.)"
-      }
-    ],
-    "hasCredential": [
-      {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "Board Certification",
-        "name": "American Board of Neurological Surgery",
-        "dateCreated": "2023-05"
-      }
-    ],
-    "award": [
-      "Castle Connolly Top Doctor 2023",
-      "Castle Connolly Top Doctor 2024",
-      "Castle Connolly Top Doctor 2025",
-      "Castle Connolly Top Doctor 2026",
-      "Castle Connolly Rising Star 2023",
-      "Alpha Omega Alpha Honor Medical Society 2011"
-    ],
-    "workLocation": [
-      {
-        "@type": "Hospital",
-        "name": "Hudson Regional Hospital",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Secaucus",
-          "addressRegion": "NJ",
-          "addressCountry": "US"
-        }
-      },
-      {
-        "@type": "Hospital",
-        "name": "Bayonne Medical Center",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bayonne",
-          "addressRegion": "NJ",
-          "addressCountry": "US"
-        }
-      }
-    ],
-    "affiliation": {
-      "@type": "MedicalOrganization",
-      "name": "NeuroSpine Plus",
-      "url": "https://neurospineplus.com"
-    },
-    "location": clinicLocations,
-    "sameAs": [
-      "https://www.youtube.com/c/virtualglobalspineconference",
-      "https://www.healthgrades.com/physicians/dr-jonathan-rasouli",
-      "https://www.doximity.com/pub/jonathan-rasouli-md",
-      SOCIAL_LINKS.instagram,
-      SOCIAL_LINKS.x,
-      SOCIAL_LINKS.linkedin,
-      "https://health.usnews.com/doctors/jonathan-rasouli-935230"
-    ]
-  });
-
-  const businessSchema = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    "@id": `${SITE_URL}/#practice`,
-    "name": "Dr. Jonathan J. Rasouli, MD - Spine Neurosurgery",
-    "description": "Board-certified spine neurosurgery practice specializing in complex spinal deformity, minimally invasive surgery, and robotic-assisted procedures.",
-    "url": SITE_URL,
-    "telephone": "+1-201-399-3388",
-    "priceRange": "$$$$",
-    "medicalSpecialty": "Neurosurgery",
-    "location": clinicLocations,
-    "availableService": [
-      {
-        "@type": "MedicalProcedure",
-        "name": "Complex Spinal Deformity Surgery"
-      },
-      {
-        "@type": "MedicalProcedure",
-        "name": "Minimally Invasive Spine Surgery"
-      },
-      {
-        "@type": "MedicalProcedure",
-        "name": "Robotic-Assisted Spine Surgery"
-      },
-      {
-        "@type": "MedicalProcedure",
-        "name": "Adult Scoliosis Correction"
-      },
-      {
-        "@type": "MedicalProcedure",
-        "name": "Lumbar Fusion"
-      },
-      {
-        "@type": "MedicalProcedure",
-        "name": "Cervical Spine Surgery"
-      },
-      {
-        "@type": "MedicalProcedure",
-        "name": "Artificial Disc Replacement"
-      },
-      {
-        "@type": "MedicalProcedure",
-        "name": "Spinal Tumor Surgery"
-      }
-    ],
-    "areaServed": [
-      {
-        "@type": "State",
-        "name": "New Jersey"
-      },
-      {
-        "@type": "State",
-        "name": "New York"
-      }
-    ],
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "40.7920",
-      "longitude": "-74.0650"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "09:00",
-      "closes": "17:00"
-    },
-    "potentialAction": {
-      "@type": "ReserveAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://neurospineplus.com/contact-us/",
-        "actionPlatform": [
-          "http://schema.org/DesktopWebPlatform",
-          "http://schema.org/MobileWebPlatform"
-        ]
-      },
-      "result": {
-        "@type": "Reservation",
-        "name": "Book Appointment"
-      }
-    }
-  });
+  const physicianSchema = JSON.stringify(physicianLd());
+  const businessSchema = JSON.stringify(practiceLd());
+  const websiteSchema = JSON.stringify(websiteLd());
+  const faqSchema = JSON.stringify(faqLd(`${SITE_URL}/#faq`, HOME_FAQS));
 
   return (
     <div className="flex flex-col">
-      <SEO 
-        title="Dr. Jonathan J. Rasouli, MD | Board-Certified Spinal Neurosurgeon | NJ & Staten Island"
-        description="Dr. Jonathan J. Rasouli is a board-certified, fellowship-trained spinal neurosurgeon specializing in complex spinal deformity, minimally invasive surgery, and robotic-assisted procedures. Serving patients in New Jersey and Staten Island, NY. Call (201) 399-3388."
+      <SEO
+        title={"Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli, MD | Spine Surgeon, NJ & Staten Island"}
+        description={HOME_DESCRIPTION}
         canonicalPath="/"
-        schema={[physicianSchema, businessSchema]}
+        preloadImage="/images/dr-rasouli-navy-suit.avif"
+        schema={[physicianSchema, businessSchema, websiteSchema, faqSchema]}
       />
 
       {/* Hero */}
@@ -231,13 +67,14 @@ const Home: React.FC = () => {
             <div className="md:col-span-5 md:order-2">
               <div className="relative mx-auto max-w-[420px]">
                 <Picture
-                  name="dr-rasouli-hero"
-                  alt="Dr. Jonathan J. Rasouli, MD"
+                  name="dr-rasouli-navy-suit"
+                  alt={"Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli, MD, in a navy suit"}
                   priority
-                  width={1000}
-                  height={1500}
+                  avif
+                  width={992}
+                  height={1502}
                   className="block"
-                  imgClassName="w-full aspect-[3/2] md:aspect-[4/5] object-cover object-[center_18%] rounded-xl shadow-2xl ring-1 ring-white/10"
+                  imgClassName="w-full h-auto rounded-xl shadow-[0_16px_40px_-12px_rgba(0,0,0,0.55)]"
                 />
               </div>
             </div>
@@ -248,28 +85,42 @@ const Home: React.FC = () => {
                 World-Class Spine Care, Personalized for You
               </h1>
               <p className="mt-5 text-lg md:text-xl text-navy-100/90 leading-relaxed max-w-2xl">
-                Dr. Rasouli is a board-certified, fellowship-trained neurosurgeon specializing in robotic-assisted, minimally invasive, and complex spinal deformity surgery.
+                Dr.&nbsp;Rasouli is a board-certified, fellowship-trained neurosurgeon specializing in robotic-assisted, minimally invasive, and complex spinal deformity surgery.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
                 <ButtonLink href={APPOINTMENT_URL} className="text-lg px-7">Request an Appointment</ButtonLink>
-                <a href="tel:2013993388" className="inline-flex items-center gap-2 text-lg font-semibold text-white hover:text-teal-300">
-                  <Phone size={20} className="text-teal-300" /> Call (201) 399-3388
+                <a href={CONTACT_INFO.phoneTel} className="inline-flex items-center gap-2 text-lg font-semibold text-white hover:text-teal-300">
+                  <Phone size={20} className="text-teal-300" /> Call {CONTACT_INFO.phone}
                 </a>
               </div>
 
-              {/* One clear Castle Connolly treatment */}
-              <a
-                href={CASTLE_CONNOLLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-9 inline-flex items-center gap-4 rounded-xl bg-white/[0.06] hover:bg-white/10 ring-1 ring-white/15 p-3 pr-5 transition-colors"
-              >
-                <Picture name="castle-connolly-2026" alt="Castle Connolly Top Doctors 2026" width={213} height={320} className="block shrink-0" imgClassName="h-20 w-auto rounded" />
-                <span>
-                  <span className="block font-serif text-lg font-semibold text-white">Castle Connolly Top Doctors</span>
-                  <span className="block text-sm text-navy-100/85">2023 – 2026 &nbsp;|&nbsp; Rising Star 2023</span>
-                </span>
-              </a>
+              {/* Recognition badges, same treatment as Castle Connolly */}
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href={CASTLE_CONNOLLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center gap-4 rounded-xl bg-white/[0.06] hover:bg-white/10 ring-1 ring-white/15 p-3 pr-5 transition-colors min-[1140px]:w-auto"
+                >
+                  <Picture name="castle-connolly-2026" alt="Castle Connolly Top Doctors 2026" width={213} height={320} className="block shrink-0" imgClassName="h-20 w-auto rounded" />
+                  <span>
+                    <span className="block font-serif text-lg font-semibold text-white">Castle Connolly Top Doctors</span>
+                    <span className="block text-sm text-navy-100/85">2023 – 2026 &nbsp;|&nbsp; Rising Star 2023</span>
+                  </span>
+                </a>
+                <div className="inline-flex w-full items-center gap-4 rounded-xl bg-white/[0.06] ring-1 ring-white/15 p-3 pr-5 min-[1140px]:w-auto">
+                  <span className="flex h-20 w-[3.4rem] shrink-0 flex-col items-center justify-center rounded bg-navy-950 text-center ring-1 ring-teal-300/50" aria-hidden="true">
+                    <span className="text-[0.625rem] font-semibold uppercase leading-none tracking-[0.16em] text-white">NJ</span>
+                    <span className="mt-1 text-[0.5rem] font-semibold uppercase leading-[1.05] tracking-[0.14em] text-teal-300">Top<br />Docs</span>
+                    <span className="mt-1.5 h-px w-6 bg-teal-300/80"></span>
+                    <span className="mt-1 font-serif text-[0.9375rem] font-semibold leading-none text-teal-300">2027</span>
+                  </span>
+                  <span>
+                    <span className="block font-serif text-lg font-semibold text-white">NJ Top Docs</span>
+                    <span className="block text-sm text-navy-100/85">Top Doctor 2027</span>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </Container>
@@ -283,7 +134,7 @@ const Home: React.FC = () => {
           <div className="grid items-center gap-10 lg:gap-16 lg:grid-cols-2">
             <Picture
               name="dr-rasouli-office"
-              alt="Dr. Rasouli reviewing spine imaging in his office"
+              alt={"Dr.\u00A0Rasouli reviewing spine imaging in his office"}
               width={1200}
               height={800}
               className="block"
@@ -291,9 +142,9 @@ const Home: React.FC = () => {
             />
             <div>
               <SectionHeading
-                eyebrow="Why patients choose Dr. Rasouli"
+                eyebrow={"Why patients choose Dr.\u00A0Rasouli"}
                 title="Academic training, focused on complex spine care"
-                lead={<>Dr. Rasouli trained in neurological surgery at The Mount Sinai Hospital, then completed a <strong className="text-navy-800 font-semibold">Complex Spinal Surgery Fellowship</strong> at the world-renowned Cleveland Clinic. His practice is dedicated entirely to the spine, from minimally invasive and endoscopic procedures to complex deformity correction.</>}
+                lead={<>Dr.&nbsp;Rasouli trained in neurological surgery at The Mount Sinai Hospital, then completed a <strong className="text-navy-800 font-semibold">Complex Spinal Surgery Fellowship</strong> at the world-renowned Cleveland Clinic. His practice is dedicated entirely to the spine, from minimally invasive and endoscopic procedures to complex deformity correction.</>}
               />
               <ul className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-4">
                 {[
@@ -341,6 +192,43 @@ const Home: React.FC = () => {
         </Container>
       </section>
 
+      <section className="py-16 md:py-24 bg-white" id="conditions" aria-labelledby="conditions-heading">
+        <Container>
+          <SectionHeading
+            eyebrow="Conditions"
+            title={<span id="conditions-heading">Conditions I treat</span>}
+            lead={<>Read how Dr.&nbsp;Rasouli approaches each condition on the <Link to="/philosophy" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-navy-800">My Philosophy</Link> pages.</>}
+          />
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {CONDITION_PAGES.map((item) => (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  className="group flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-sand px-5 py-4 transition-colors hover:border-teal-700/40 hover:bg-white"
+                >
+                  <span className="font-serif text-lg font-semibold leading-snug text-navy-800 group-hover:text-teal-800">{item.label}</span>
+                  <ChevronRight className="shrink-0 text-teal-700" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-24 bg-sand" id="faq" aria-labelledby="home-faq-heading">
+        <Container narrow>
+          <SectionHeading eyebrow="Questions" title={<span id="home-faq-heading">Common questions</span>} />
+          <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+            {HOME_FAQS.map((item) => (
+              <div key={item.question} className="py-6">
+                <h3 className="text-xl font-semibold text-navy-800">{item.question}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-slate-700">{renderFaqAnswer(item.answer)}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       <MediaCarousel />
 
       {/* Featured story */}
@@ -351,11 +239,11 @@ const Home: React.FC = () => {
               <Eyebrow className="mb-3">In the news</Eyebrow>
               <h2 className="text-3xl md:text-4xl font-semibold text-navy-800 leading-tight">&ldquo;Miracle&rdquo; recovery featured in the New York Post</h2>
               <p className="mt-4 text-lg text-slate-600 leading-relaxed">
-                Dr. Rasouli&apos;s expertise was instrumental in the recovery of a paralyzed teen who defied all odds. Read the inspiring story that captivated the nation.
+                Dr.&nbsp;Rasouli&apos;s expertise was instrumental in the recovery of a paralyzed teen who defied all odds. Read the inspiring story that captivated the nation.
               </p>
               <blockquote className="mt-8 border-l-2 border-teal-700 pl-5">
                 <p className="font-serif text-xl md:text-2xl text-navy-800 leading-snug">&ldquo;The injuries were life-threatening&hellip; He ultimately did fantastic.&rdquo;</p>
-                <footer className="mt-3 text-sm text-slate-500">Dr. Jonathan Rasouli, as quoted in the New York Post</footer>
+                <footer className="mt-3 text-sm text-slate-500">Dr.&nbsp;Jonathan&nbsp;Rasouli, as quoted in the New York Post</footer>
               </blockquote>
               <div className="mt-8 flex flex-wrap gap-4">
                 <ButtonLink href="/media">Watch the Story</ButtonLink>
@@ -368,13 +256,13 @@ const Home: React.FC = () => {
               <figure>
                 <Picture
                   name="dr-rasouli-patient-nypost"
-                  alt="Dr. Rasouli at the bedside with his patient and family"
+                  alt={"Dr.\u00A0Rasouli at the bedside with his patient and family"}
                   width={900}
                   height={1125}
                   className="block"
                   imgClassName="w-full max-w-md mx-auto rounded-xl shadow-lg object-cover aspect-[4/5]"
                 />
-                <figcaption className="mt-3 text-sm text-slate-500 text-center">Dr. Rasouli with his patient, as featured in the New York Post.</figcaption>
+                <figcaption className="mt-3 text-sm text-slate-500 text-center">Dr.&nbsp;Rasouli with his patient, as featured in the New York Post.</figcaption>
               </figure>
             </div>
           </div>
@@ -416,7 +304,7 @@ const Home: React.FC = () => {
             center
             eyebrow="Locations"
             title="Office Locations"
-            lead={<>Dr. Rasouli practices with <a href="https://neurospineplus.com" target="_blank" rel="noopener noreferrer" className="text-teal-700 font-semibold underline underline-offset-2 hover:text-navy-800">NeuroSpine Plus</a>, seeing patients at offices in Paramus, North Bergen, Jersey City, and Edison, New Jersey, and on Staten Island, New York.</>}
+            lead={<>Dr.&nbsp;Rasouli practices with <a href="https://neurospineplus.com" target="_blank" rel="noopener noreferrer" className="text-teal-700 font-semibold underline underline-offset-2 hover:text-navy-800">NeuroSpine Plus</a>, seeing patients at offices in Paramus, North Bergen, Jersey City, and Edison, New Jersey, and on Staten Island, New York.</>}
           />
           <div className="mt-12 flex flex-wrap justify-center gap-5">
             {OFFICE_LOCATIONS.map((loc) => (
@@ -434,7 +322,7 @@ const Home: React.FC = () => {
           </div>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             <ButtonLink href={APPOINTMENT_URL}>Request an Appointment</ButtonLink>
-            <p className="text-slate-700">All offices: <a href="tel:2013993388" className="font-semibold text-navy-800 hover:text-teal-700">(201) 399-3388</a></p>
+            <p className="text-slate-700">All offices: <a href={CONTACT_INFO.phoneTel} className="font-semibold text-navy-800 hover:text-teal-700">{CONTACT_INFO.phone}</a></p>
           </div>
         </Container>
       </section>
@@ -443,13 +331,13 @@ const Home: React.FC = () => {
       <section className="py-16 md:py-20 bg-white">
         <Container narrow className="text-center">
           <h2 className="text-3xl md:text-4xl font-semibold text-navy-800">Start your journey to a pain-free life</h2>
-          <p className="mt-4 text-xl text-slate-600">Dr. Rasouli is currently accepting new patients for complex spine consultations.</p>
+          <p className="mt-4 text-xl text-slate-600">Dr.&nbsp;Rasouli is currently accepting new patients for complex spine consultations.</p>
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <ButtonLink href={APPOINTMENT_URL} className="text-lg px-8">Request an Appointment</ButtonLink>
             <ButtonLink href="/services" variant="secondary" className="text-lg px-8">Explore Services</ButtonLink>
           </div>
           <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col items-center gap-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Follow Dr. Rasouli</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Follow Dr.&nbsp;Rasouli</p>
             <SocialButtons />
           </div>
         </Container>

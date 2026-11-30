@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 import SEO from '../components/SEO';
 import { Container, ButtonLink, Eyebrow } from '../components/ui';
+import { CONTACT_INFO } from '../constants';
 
 const LINKS = [
-  { path: '/about', label: 'About Dr. Rasouli' },
+  { path: '/about', label: 'About Dr.\u00A0Rasouli' },
   { path: '/services', label: 'Services' },
   { path: '/credentials', label: 'Credentials' },
   { path: '/news', label: 'News' },
@@ -14,8 +15,8 @@ const LINKS = [
 const NotFound: React.FC = () => (
   <>
     <SEO
-      title="Page Not Found | Dr. Jonathan J. Rasouli"
-      description="The page you were looking for could not be found. Visit the home page of Dr. Jonathan J. Rasouli, board-certified spinal neurosurgeon."
+      title={"Page Not Found | Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli"}
+      description={"The page you were looking for could not be found. Visit the home page of Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli, board-certified spinal neurosurgeon."}
       noindex
     />
     <section className="bg-sand border-b border-sand-200">
@@ -27,7 +28,7 @@ const NotFound: React.FC = () => (
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <ButtonLink href="/">Back to home</ButtonLink>
-          <ButtonLink href="tel:2013993388" variant="secondary"><Phone size={18} aria-hidden="true" /> (201) 399-3388</ButtonLink>
+          <ButtonLink href={CONTACT_INFO.phoneTel} variant="secondary"><Phone size={18} aria-hidden="true" /> {CONTACT_INFO.phone}</ButtonLink>
         </div>
         <nav aria-label="Popular pages" className="mt-10">
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.9375rem]">

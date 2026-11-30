@@ -7,12 +7,12 @@ const Statement: React.FC = () => {
   return (
     <div className="bg-white">
       <SEO 
-        title="Personal Statement | Dr. Jonathan J. Rasouli"
-        description="Learn about Dr. Jonathan Rasouli's patient-first philosophy and commitment to treating every patient with precision and compassion. Board-certified neurosurgeon serving New Jersey and Staten Island."
+        title={"Personal Statement | Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli"}
+        description={"Personal statement from Dr.\u00A0Jonathan\u00A0Rasouli on patient-first spine care, conservative treatment first, and surgery only when it helps."}
         canonicalPath="/statement"
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "About Dr. Rasouli", item: "/about" },
+          { name: "About Dr.\u00A0Rasouli", item: "/about" },
           { name: "Statement", item: "/statement" }
         ]}
       />
@@ -33,12 +33,12 @@ const Statement: React.FC = () => {
           </div>
           <div className="md:col-span-5">
             <Picture
-              name="dr-rasouli-statement"
-              alt="Dr. Jonathan J. Rasouli, MD, in a navy suit"
+              name="dr-rasouli-hero"
+              alt={"Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli, MD"}
               width={1000}
               height={1500}
               className="block"
-              imgClassName="w-full max-w-[380px] mx-auto rounded-xl shadow-lg object-cover aspect-[4/5] object-[center_top]"
+              imgClassName="w-full max-w-[380px] mx-auto rounded-xl shadow-lg object-cover aspect-[4/5] object-[center_18%]"
             />
           </div>
         </div>
