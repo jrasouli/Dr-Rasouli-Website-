@@ -50,19 +50,6 @@ const Home: React.FC = () => {
 
   return (
     <div className="flex flex-col">
-      <Link
-        to="/media#monsters-inside-me"
-        className="group block bg-sand border-b border-sand-200 hover:bg-sand-200 transition-colors"
-      >
-        <Container className="py-3 sm:py-3.5">
-          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center leading-snug">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">As seen on</span>
-            <span className="font-serif text-base sm:text-lg font-semibold text-navy-800">Discovery&rsquo;s Monsters Inside Me</span>
-            <ChevronRight size={18} className="text-teal-700 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </p>
-        </Container>
-      </Link>
-
       <SEO
         title={"Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli, MD | Spine Surgeon, NJ & Staten Island"}
         description={HOME_DESCRIPTION}
@@ -89,6 +76,15 @@ const Home: React.FC = () => {
                   className="block"
                   imgClassName="w-full h-auto rounded-xl shadow-[0_16px_40px_-12px_rgba(0,0,0,0.55)]"
                 />
+                <div className="mt-4 flex justify-center">
+                  <Link
+                    to="/media#monsters-inside-me"
+                    className="group inline-flex max-w-full items-center justify-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1.5 text-center text-xs leading-snug text-navy-100 ring-1 ring-white/15 transition-colors hover:bg-white/[0.12] hover:text-white"
+                  >
+                    <span>As seen on Discovery&rsquo;s Monsters Inside Me</span>
+                    <ChevronRight size={14} className="shrink-0 text-teal-300/90 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
 
