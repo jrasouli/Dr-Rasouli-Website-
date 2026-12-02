@@ -130,6 +130,8 @@ const SpinalDeformity: React.FC = () => (
           alt={"Full-spine X-ray of adult scoliosis before and after spinal fusion and correction by Dr.\u00A0Jonathan\u00A0Rasouli"}
           width={1600}
           height={1588}
+          srcSet="/images/adult-scoliosis-before-after-1-800.webp 800w, /images/adult-scoliosis-before-after-1-1600.webp 1600w"
+          sizes="(min-width: 768px) 768px, 100vw"
           className="block"
           imgClassName="h-auto w-full rounded-xl border border-sand-200 bg-white"
         />
@@ -138,6 +140,8 @@ const SpinalDeformity: React.FC = () => (
           alt={"Full-spine X-ray of adult scoliosis before and after spinal fusion and correction by Dr.\u00A0Jonathan\u00A0Rasouli"}
           width={1600}
           height={1562}
+          srcSet="/images/adult-scoliosis-before-after-2-800.webp 800w, /images/adult-scoliosis-before-after-2-1600.webp 1600w"
+          sizes="(min-width: 768px) 768px, 100vw"
           className="block"
           imgClassName="h-auto w-full rounded-xl border border-sand-200 bg-white"
         />

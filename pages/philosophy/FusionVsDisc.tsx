@@ -118,6 +118,7 @@ const FusionVsDisc: React.FC = () => (
         alt="MRI showing a large C6-7 cervical disc herniation."
         width={1086}
         height={1600}
+        widths={[800, 1086]}
         caption="MRI showing a large C6-7 cervical disc herniation."
         contain
       />
@@ -141,6 +142,7 @@ const FusionVsDisc: React.FC = () => (
         alt="Cervical spine X-ray before and after anterior cervical discectomy and fusion"
         width={1600}
         height={1600}
+        widths={[800, 1600]}
         caption="Lateral cervical X-rays before and after anterior cervical fusion."
         contain
       />

@@ -41,6 +41,15 @@ function clinicLocations() {
       postalCode: loc.postalCode,
       addressCountry: 'US',
     },
+    ...(loc.geo
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: loc.geo.latitude,
+            longitude: loc.geo.longitude,
+          },
+        }
+      : {}),
   }));
 }
 
@@ -109,6 +118,7 @@ export function physicianLd() {
       'Castle Connolly Top Doctor 2024',
       'Castle Connolly Top Doctor 2025',
       'Castle Connolly Top Doctor 2026',
+      'NJ Top Docs 2027',
       'Castle Connolly Rising Star 2023',
       'Alpha Omega Alpha Honor Medical Society 2011',
     ],
@@ -172,11 +182,6 @@ export function practiceLd() {
       { '@type': 'State', name: 'New Jersey' },
       { '@type': 'State', name: 'New York' },
     ],
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '40.7920',
-      longitude: '-74.0650',
-    },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

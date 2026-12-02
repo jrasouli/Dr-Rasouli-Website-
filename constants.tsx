@@ -169,15 +169,16 @@ export const CONTACT_INFO = {
   phoneSchema: "+1-201-992-4856",
   email: "contact@rasoulimd.com"
 };
-// NeuroSpine Plus office locations (addresses verified on neurospineplus.com/locations, Oct 2026)
+// NeuroSpine Plus office locations (addresses verified on neurospineplus.com/locations, Oct 2026).
+// geo is the address point from the U.S. Census Bureau geocoder (benchmark Public_AR_Current).
 export const APPOINTMENT_URL = "https://neurospineplus.com/contact-us/";
 
 export const OFFICE_LOCATIONS = [
-  { city: "Paramus", street: "37 West Century Road, Suite 104", locality: "Paramus", state: "NJ", postalCode: "07652", url: "https://neurospineplus.com/locations/paramus/" },
-  { city: "North Bergen", street: "6307 John F. Kennedy Blvd", locality: "North Bergen", state: "NJ", postalCode: "07047", url: "https://neurospineplus.com/locations/north-bergen/" },
-  { city: "Jersey City", street: "550 Newark Avenue, Suite 408", locality: "Jersey City", state: "NJ", postalCode: "07306", url: "https://neurospineplus.com/locations/jersey-city/" },
-  { city: "Edison", street: "1656 Oak Tree Road, 3rd Floor", locality: "Edison", state: "NJ", postalCode: "08820", url: "https://neurospineplus.com/locations/edison/" },
-  { city: "Staten Island", street: "2777 Hylan Blvd", locality: "Staten Island", state: "NY", postalCode: "10306", url: "https://www.google.com/maps/search/?api=1&query=2777+Hylan+Blvd%2C+Staten+Island%2C+NY+10306" },
+  { city: "Paramus", street: "37 West Century Road, Suite 104", locality: "Paramus", state: "NJ", postalCode: "07652", url: "https://neurospineplus.com/locations/paramus/", geo: { latitude: 40.931636, longitude: -74.075461 } },
+  { city: "North Bergen", street: "6307 John F. Kennedy Blvd", locality: "North Bergen", state: "NJ", postalCode: "07047", url: "https://neurospineplus.com/locations/north-bergen/", geo: { latitude: 40.793843, longitude: -74.019177 } },
+  { city: "Jersey City", street: "550 Newark Avenue, Suite 408", locality: "Jersey City", state: "NJ", postalCode: "07306", url: "https://neurospineplus.com/locations/jersey-city/", geo: { latitude: 40.731184, longitude: -74.056231 } },
+  { city: "Edison", street: "1656 Oak Tree Road, 3rd Floor", locality: "Edison", state: "NJ", postalCode: "08820", url: "https://neurospineplus.com/locations/edison/", geo: { latitude: 40.572959, longitude: -74.339329 } },
+  { city: "Staten Island", street: "2777 Hylan Blvd", locality: "Staten Island", state: "NY", postalCode: "10306", url: "https://www.google.com/maps/search/?api=1&query=2777+Hylan+Blvd%2C+Staten+Island%2C+NY+10306", geo: { latitude: 40.564855, longitude: -74.115514 } },
 ];
 
 /** Patient-education pages. Labels match the My Philosophy landing page. */
