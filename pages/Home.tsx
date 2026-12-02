@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Star, ChevronRight, CheckCircle2, MapPin, Phone, ExternalLink } from 'lucide-react';
 import SEO from '../components/SEO';
 import { SERVICES, TESTIMONIALS, OFFICE_LOCATIONS, APPOINTMENT_URL, CASTLE_CONNOLLY_URL, CONDITION_PAGES, CONTACT_INFO } from '../constants';
@@ -43,8 +43,6 @@ function renderFaqAnswer(text: string): React.ReactNode {
 }
 
 const Home: React.FC = () => {
-  const [searchParams] = useSearchParams();
-  const discoveryLogo = searchParams.get('badge') === 'discovery';
   const physicianSchema = JSON.stringify(physicianLd());
   const businessSchema = JSON.stringify(practiceLd());
   const websiteSchema = JSON.stringify(websiteLd());
@@ -78,24 +76,6 @@ const Home: React.FC = () => {
                   className="block"
                   imgClassName="w-full h-auto rounded-xl shadow-[0_16px_40px_-12px_rgba(0,0,0,0.55)]"
                 />
-                <div className="mt-4 flex justify-center px-0.5">
-                  <Link
-                    to="/media#monsters-inside-me"
-                    className="press-pill group relative inline-flex max-w-full items-center justify-center gap-1.5 rounded-full bg-teal-300 py-1 pl-1 pr-2.5 text-[0.75rem] font-semibold leading-none tracking-tight text-navy-800 shadow-[0_8px_18px_-6px_rgba(127,209,199,0.9)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 min-[390px]:gap-2 min-[390px]:pr-3 min-[390px]:text-[0.875rem] sm:py-1.5 sm:pr-3.5 sm:text-[0.9375rem]"
-                  >
-                    <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true">
-                      <span className="press-pill-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
-                    </span>
-                    {discoveryLogo ? (
-                      <span className="relative flex h-6 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white px-1 ring-1 ring-navy-800/15 min-[390px]:h-7 min-[390px]:w-16 sm:h-8 sm:w-[4.75rem]">
-                        <img src="/images/press/discovery-logo.webp" alt="Discovery Channel logo" width={320} height={181} className="h-full w-full object-contain" />
-                      </span>
-                    ) : (
-                      <img src="/images/press/mim-titlecard.webp" alt="Monsters Inside Me title card" width={320} height={179} className="relative h-5 w-9 shrink-0 rounded-md object-cover ring-1 ring-white/40 min-[390px]:h-6 min-[390px]:w-11 sm:h-8 sm:w-14" />
-                    )}
-                    <span className="relative whitespace-nowrap">As seen on Discovery&rsquo;s Monsters Inside Me</span>
-                  </Link>
-                </div>
               </div>
             </div>
 
@@ -140,6 +120,20 @@ const Home: React.FC = () => {
                     <span className="block text-sm text-navy-100/85">Top Doctor 2027</span>
                   </span>
                 </div>
+              </div>
+              <div className="mt-4 flex justify-start">
+                <Link
+                  to="/media#monsters-inside-me"
+                  className="press-pill group relative inline-flex max-w-full items-center justify-center gap-1.5 rounded-full bg-teal-300 py-1 pl-1 pr-2.5 text-[0.75rem] font-semibold leading-none tracking-tight text-navy-800 shadow-[0_8px_18px_-6px_rgba(127,209,199,0.9)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 min-[390px]:gap-2 min-[390px]:pr-3 min-[390px]:text-[0.875rem] sm:py-1.5 sm:pr-3.5 sm:text-[0.9375rem]"
+                >
+                  <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true">
+                    <span className="press-pill-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                  </span>
+                  <span className="relative flex h-6 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white px-1 ring-1 ring-navy-800/15 min-[390px]:h-7 min-[390px]:w-16 sm:h-8 sm:w-[4.75rem]">
+                    <img src="/images/press/discovery-logo.webp" alt="Discovery Channel logo" width={320} height={181} className="h-full w-full object-contain" />
+                  </span>
+                  <span className="relative whitespace-nowrap">As seen on Discovery&rsquo;s Monsters Inside Me</span>
+                </Link>
               </div>
             </div>
           </div>
