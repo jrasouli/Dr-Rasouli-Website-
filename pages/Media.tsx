@@ -5,6 +5,33 @@ import MediaCarousel from '../components/MediaCarousel';
 import SEO from '../components/SEO';
 import { Container, PageHeader, ButtonLink, Eyebrow, Picture } from '../components/ui';
 import { APPOINTMENT_URL } from '../constants';
+import PRESS_DATA from '../data/press.json';
+
+// Curated press mentions. Each one was opened and checked for a direct quote or feature before adding.
+const PRESS = [...PRESS_DATA].sort((a, b) => b.date.localeCompare(a.date));
+const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+// Featured appearance. Episode date and title match the TVMaze listing.
+// Related headlines and dates match the ABC7 and TODAY articles. No patient name is used.
+const MONSTERS_INSIDE_ME = {
+  id: 'monsters-inside-me',
+  promoUrl: 'https://www.instagram.com/reel/DgJXw__No8c/',
+  listingUrl: 'https://www.tvmaze.com/episodes/3814293/monsters-inside-me-9x03-bears-brains-and-an-eye-invader',
+  related: [
+    {
+      outlet: 'ABC7',
+      date: '2019-05-25',
+      headline: 'New York woman relieved after \u2018brain tumor\u2019 turns out to be parasite',
+      url: 'https://abc7.com/post/new-york-woman-relieved-after-brain-tumor-turns-out-to-be-parasite/5315467/',
+    },
+    {
+      outlet: 'TODAY',
+      date: '2019-05-29',
+      headline: 'Woman\u2019s \u2018brain tumor\u2019 turns out to be parasite growing in her head',
+      url: 'https://www.today.com/health/woman-s-brain-tumor-turns-out-be-parasite-growing-her-t155046',
+    },
+  ],
+};
 
 const NYPOST_URL = 'https://nypost.com/2023/12/19/health/young-paralyzed-si-man-regains-ability-to-walk-and-speak/';
 
@@ -73,7 +100,7 @@ const Media: React.FC = () => {
     <div className="bg-white">
       <SEO 
         title={"Media & Publications | Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli"}
-        description={"Media coverage, journal articles, and lectures by spinal neurosurgeon Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli in New Jersey and Staten Island."}
+        description={"Media coverage, including Discovery\u2019s Monsters Inside Me, plus journal articles and lectures by spinal neurosurgeon Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli in New Jersey and Staten Island."}
         canonicalPath="/media"
         breadcrumbs={[
           { name: "Home", item: "/" },
@@ -97,6 +124,65 @@ const Media: React.FC = () => {
           </ul>
         </Container>
       </div>
+
+      {/* Press mentions */}
+      <section id="press" className="py-14 md:py-20 scroll-mt-24">
+        <Container>
+          <div id={MONSTERS_INSIDE_ME.id} className="scroll-mt-24">
+          <Eyebrow className="mb-3">In the Press</Eyebrow>
+          <h2 className="text-2xl md:text-3xl font-semibold text-navy-800 mb-6 flex items-center gap-2"><Newspaper className="text-teal-700" /> Press Mentions</h2>
+
+          <article className="mb-8 rounded-2xl border border-sand-200 bg-sand p-6 md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">
+              Featured <span className="text-slate-500 normal-case tracking-normal font-medium">· Discovery · Aired <time dateTime="2026-11-25">Wednesday, November 25, 2026</time></span>
+            </p>
+            <h3 className="mt-3 text-2xl md:text-3xl font-semibold text-navy-800 leading-tight">Monsters Inside Me</h3>
+            <p className="mt-2 text-lg text-navy-800">Season 9, Episode 3, &ldquo;Bears, Brains and an Eye Invader&rdquo;</p>
+            <p className="mt-4 max-w-3xl text-slate-700 leading-relaxed">
+              Dr.&nbsp;Rasouli shares the case of a young patient whose suspected brain tumor turned out to be a tapeworm larva, treated at Mount Sinai.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <ButtonLink href={MONSTERS_INSIDE_ME.promoUrl} className="w-full sm:w-auto">
+                Watch the promo <ExternalLink size={17} />
+              </ButtonLink>
+              <ButtonLink href={MONSTERS_INSIDE_ME.listingUrl} variant="secondary" className="w-full sm:w-auto">
+                Episode listing <ExternalLink size={17} />
+              </ButtonLink>
+            </div>
+
+            <div className="mt-8 border-t border-sand-200 pt-6">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 mb-4">Related coverage of the same case</h4>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {MONSTERS_INSIDE_ME.related.map((item) => (
+                  <li key={item.url} className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 mb-2">
+                      {item.outlet} <span className="text-slate-500 normal-case tracking-normal font-medium">· <time dateTime={item.date}>{fmtDate(item.date)}</time></span>
+                    </p>
+                    <h5 className="text-lg font-semibold text-navy-800 leading-snug mb-3">
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700">{item.headline}</a>
+                    </h5>
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 font-semibold text-teal-700 hover:text-navy-800" aria-label={`Read "${item.headline}" on ${item.outlet} (opens in a new tab)`}>
+                      Read article <ExternalLink size={16} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+          </div>
+
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {PRESS.map((p) => (
+              <li key={p.url} className="rounded-xl border border-slate-200 p-6 flex flex-col">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 mb-3">{p.outlet} <span className="text-slate-500 normal-case tracking-normal font-medium">· <time dateTime={p.date}>{fmtDate(p.date)}</time></span></p>
+                <h3 className="text-lg font-semibold text-navy-800 mb-3"><a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700">{p.headline}</a></h3>
+                <blockquote className="border-l-2 border-teal-700 pl-4 text-slate-600 italic flex-grow">&ldquo;{p.quote}&rdquo;</blockquote>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-teal-700 hover:text-navy-800" aria-label={`Read "${p.headline}" on ${p.outlet} (opens in a new tab)`}>Read article <ExternalLink size={16} /></a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {/* Featured story */}
       <section className="py-14 md:py-20">

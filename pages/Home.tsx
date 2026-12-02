@@ -121,6 +121,23 @@ const Home: React.FC = () => {
                   </span>
                 </div>
               </div>
+              <div className="mt-4 flex justify-start">
+                <a
+                  href="https://www.youtube.com/shorts/1o1nEkCjAGQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="As seen on Discovery's Monsters Inside Me. Opens the Monsters Inside Me clip on YouTube."
+                  className="press-pill group relative inline-flex max-w-full items-center justify-center gap-1.5 rounded-full bg-teal-300 py-1 pl-1 pr-2.5 text-[0.75rem] font-semibold leading-none tracking-tight text-navy-800 shadow-[0_8px_18px_-6px_rgba(127,209,199,0.9)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 min-[390px]:gap-2 min-[390px]:pr-3 min-[390px]:text-[0.875rem] sm:py-1.5 sm:pr-3.5 sm:text-[0.9375rem]"
+                >
+                  <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true">
+                    <span className="press-pill-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                  </span>
+                  <span className="relative flex h-6 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white px-1 ring-1 ring-navy-800/15 min-[390px]:h-7 min-[390px]:w-16 sm:h-8 sm:w-[4.75rem]">
+                    <img src="/images/press/discovery-logo.webp" alt="" width={320} height={181} className="h-full w-full object-contain" />
+                  </span>
+                  <span className="relative whitespace-nowrap">As seen on Discovery&rsquo;s Monsters Inside Me</span>
+                </a>
+              </div>
             </div>
           </div>
         </Container>
