@@ -67,6 +67,9 @@ interface FigureProps {
   framed?: boolean;
   /** Portrait scans stay fully visible without stretching the column. */
   contain?: boolean;
+  /** Intrinsic widths of `/images/${name}-${width}.webp` variants. Emits srcset + sizes. */
+  widths?: number[];
+  sizes?: string;
 }
 
 export const Figure: React.FC<FigureProps> = ({
@@ -79,9 +82,12 @@ export const Figure: React.FC<FigureProps> = ({
   mobileCaption,
   framed = true,
   contain = false,
+  widths,
+  sizes,
 }) => {
   const frame = framed ? "rounded-xl border border-sand-200 bg-white" : "rounded-2xl shadow-[0_16px_40px_-20px_rgba(15,42,74,0.45)]";
   const fit = contain ? "mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain" : "h-auto w-full";
+  const srcSet = widths ? widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", ") : undefined;
 
   return (
     <figure className="my-2">
@@ -92,6 +98,8 @@ export const Figure: React.FC<FigureProps> = ({
         height={height}
         eager={eager}
         priority={eager}
+        srcSet={srcSet}
+        sizes={srcSet ? (sizes ?? "(min-width: 768px) 768px, 100vw") : undefined}
         className={contain ? "flex justify-center" : "block"}
         imgClassName={`${fit} ${frame}`}
       />

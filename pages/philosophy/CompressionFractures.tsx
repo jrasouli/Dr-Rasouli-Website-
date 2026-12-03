@@ -108,6 +108,7 @@ const CompressionFractures: React.FC = () => (
         alt="Fluoroscopy before and during vertebral augmentation for an osteoporotic compression fracture."
         width={1204}
         height={1184}
+        widths={[800, 1204]}
         caption="Before and during vertebral augmentation for an osteoporotic compression fracture."
         contain
       />

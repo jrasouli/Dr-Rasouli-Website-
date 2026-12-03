@@ -46,7 +46,7 @@ const PrinciplesRow: React.FC = () => (
           <source srcSet="/images/philosophy-three-principles-icons.webp" type="image/webp" />
           <img
             src="/images/philosophy-three-principles-icons.jpg"
-            alt=""
+            alt={PRINCIPLES_ALT}
             width={1400}
             height={540}
             className="h-auto w-full max-w-none"
@@ -56,7 +56,7 @@ const PrinciplesRow: React.FC = () => (
           />
         </picture>
       </div>
-      <ul aria-label={PRINCIPLES_ALT} className="mt-3 grid grid-cols-3 gap-2 text-center">
+      <ul className="mt-3 grid grid-cols-3 gap-2 text-center">
         {PRINCIPLES.map((item) => (
           <li key={item.href}>
             <a href={item.href} className="block rounded-lg px-1 py-1 text-sm font-semibold leading-snug text-navy-800 hover:text-teal-800">
@@ -160,7 +160,11 @@ const Landing: React.FC = () => {
               </p>
               <figure className="overflow-hidden rounded-2xl shadow-[0_16px_40px_-20px_rgba(15,42,74,0.45)]">
                 <picture className="block sm:hidden">
-                  <source srcSet="/images/dr-rasouli-or-xray-review-mobile.webp" type="image/webp" />
+                  <source
+                    srcSet="/images/dr-rasouli-or-xray-review-mobile-800.webp 800w, /images/dr-rasouli-or-xray-review-mobile-1020.webp 1020w"
+                    sizes="100vw"
+                    type="image/webp"
+                  />
                   <img
                     src="/images/dr-rasouli-or-xray-review-mobile.jpg"
                     alt={"Dr.\u00A0Jonathan\u00A0Rasouli reviewing a spine X-ray with his surgical team in the operating room"}
@@ -172,7 +176,11 @@ const Landing: React.FC = () => {
                   />
                 </picture>
                 <picture className="hidden sm:block">
-                  <source srcSet="/images/dr-rasouli-or-xray-review.webp" type="image/webp" />
+                  <source
+                    srcSet="/images/dr-rasouli-or-xray-review-800.webp 800w, /images/dr-rasouli-or-xray-review-1600.webp 1600w"
+                    sizes="(min-width: 768px) 768px, 100vw"
+                    type="image/webp"
+                  />
                   <img
                     src="/images/dr-rasouli-or-xray-review.jpg"
                     alt={"Dr.\u00A0Jonathan\u00A0Rasouli reviewing a spine X-ray with his surgical team in the operating room"}

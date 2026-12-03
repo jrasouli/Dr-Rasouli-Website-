@@ -55,6 +55,7 @@ const HerniatedDisc: React.FC = () => (
         alt="MRI showing a large L5-S1 lumbar disc herniation."
         width={1010}
         height={1426}
+        widths={[800, 1010]}
         caption="MRI showing a large L5-S1 lumbar disc herniation."
         contain
       />
@@ -72,6 +73,7 @@ const HerniatedDisc: React.FC = () => (
         alt="MRI showing a large C6-7 cervical disc herniation."
         width={1086}
         height={1600}
+        widths={[800, 1086]}
         caption="MRI showing a large C6-7 cervical disc herniation."
         contain
       />
