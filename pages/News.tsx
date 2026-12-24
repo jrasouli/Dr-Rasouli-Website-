@@ -1,6 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Calendar, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import { SITE_URL } from '../components/schema';
 import { Container, PageHeader } from '../components/ui';
 
 interface NewsArticle {
@@ -13,10 +15,22 @@ interface NewsArticle {
   iso: string;
   outlet: string;
   summary: string;
+  /** Internal site story. External cards open the original article. */
+  internal?: boolean;
 }
 
 // Newest first. Every URL and date was checked against the original article (Oct 2026).
 const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    id: 'monsters-inside-me-2026',
+    title: 'A suspected brain tumor that was a tapeworm',
+    url: '/news/monsters-inside-me',
+    date: 'November 25, 2026',
+    iso: '2026-11-25',
+    outlet: 'Discovery Channel',
+    summary: 'Monsters Inside Me revisits a 2019 Mount Sinai case from Dr.\u00A0Rasouli\u2019s residency: imaging that looked like a brain tumor was a tapeworm.',
+    internal: true,
+  },
   {
     id: 'beckers-2026',
     title: 'Dr.\u00A0Jonathan\u00A0Rasouli joins NeuroSpine Plus',
@@ -109,6 +123,23 @@ const NEWS_ARTICLES: NewsArticle[] = [
   },
 ];
 
+const articleHref = (article: NewsArticle) => (article.internal ? `${SITE_URL}${article.url}` : article.url);
+
+const NewsCardLink: React.FC<{ article: NewsArticle; className?: string; tabIndex?: number; ariaHidden?: boolean; children: React.ReactNode }> = ({ article, className, tabIndex, ariaHidden, children }) => {
+  if (article.internal) {
+    return (
+      <Link to={article.url} className={className} tabIndex={tabIndex} aria-hidden={ariaHidden}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={article.url} target="_blank" rel="noopener noreferrer" className={className} tabIndex={tabIndex} aria-hidden={ariaHidden}>
+      {children}
+    </a>
+  );
+};
+
 const News: React.FC = () => {
   let newsSchema = '{}';
   try {
@@ -122,7 +153,7 @@ const News: React.FC = () => {
           "@type": "NewsArticle",
           "headline": article.title,
           "datePublished": article.iso,
-          "url": article.url,
+          "url": articleHref(article),
           "about": {
             "@id": "https://rasouli-md.com/#physician"
           }
@@ -137,7 +168,7 @@ const News: React.FC = () => {
     <div className="bg-white">
       <SEO 
         title={"In the News | Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli, MD"}
-        description={"News featuring spinal neurosurgeon Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli: the New York Post, CNN, The Washington Post, CBC Radio, and Becker's Spine Review."}
+        description={"News featuring spinal neurosurgeon Dr.\u00A0Jonathan\u00A0J.\u00A0Rasouli: Discovery\u2019s Monsters Inside Me, the New York Post, CNN, The Washington Post, CBC Radio, and Becker's Spine Review."}
         canonicalPath="/news"
         schema={newsSchema}
         breadcrumbs={[
@@ -156,24 +187,24 @@ const News: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {NEWS_ARTICLES.map((article) => (
             <article key={article.id} className="group flex flex-col rounded-xl border border-slate-200 overflow-hidden bg-white hover:shadow-md transition">
-              <a href={article.url} target="_blank" rel="noopener noreferrer" className="block aspect-[16/9] overflow-hidden bg-navy-800" tabIndex={-1} aria-hidden="true">
+              <NewsCardLink article={article} className="block aspect-[16/9] overflow-hidden bg-navy-800" tabIndex={-1} ariaHidden>
                 <div className="h-full flex flex-col items-center justify-center text-center px-6 bg-[radial-gradient(ellipse_at_top_right,rgba(127,209,199,0.18),transparent_60%)] transition-colors group-hover:bg-navy-700">
                   <span className="font-serif text-2xl md:text-[1.7rem] font-semibold text-white">{article.outlet}</span>
                   <span className="mt-2 h-0.5 w-10 bg-teal-300" />
                 </div>
-              </a>
+              </NewsCardLink>
               <div className="p-6 flex flex-col flex-grow">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 mb-3">
                   <span className="font-semibold text-teal-700">{article.outlet}</span>
                   <span className="flex items-center gap-1.5"><Calendar size={15} aria-hidden="true" /> <time dateTime={article.iso}>{article.date}</time></span>
                 </div>
                 <h2 className="text-xl font-semibold text-navy-800 leading-snug mb-3">
-                  <a href={article.url} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700">{article.title}</a>
+                  <NewsCardLink article={article} className="hover:text-teal-700">{article.title}</NewsCardLink>
                 </h2>
                 <p className="text-slate-600 mb-5 flex-grow">{article.summary}</p>
-                <a href={article.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center font-semibold text-teal-700 hover:text-navy-800 mt-auto">
-                  Read article <ChevronRight size={18} className="ml-1" />
-                </a>
+                <NewsCardLink article={article} className="inline-flex items-center font-semibold text-teal-700 hover:text-navy-800 mt-auto">
+                  {article.internal ? 'Read the story' : 'Read article'} <ChevronRight size={18} className="ml-1" />
+                </NewsCardLink>
               </div>
             </article>
           ))}

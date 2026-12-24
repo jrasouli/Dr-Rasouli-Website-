@@ -11,6 +11,7 @@ const Statement = lazyPage(() => import('./pages/Statement'));
 const Credentials = lazyPage(() => import('./pages/Credentials'));
 const GlobalWork = lazyPage(() => import('./pages/GlobalWork'));
 const News = lazyPage(() => import('./pages/News'));
+const MonstersInsideMeNews = lazyPage(() => import('./pages/news/MonstersInsideMe'));
 const PhilosophyLanding = lazyPage(() => import('./pages/philosophy/Landing'));
 const CervicalStenosis = lazyPage(() => import('./pages/philosophy/CervicalStenosis'));
 const LumbarStenosis = lazyPage(() => import('./pages/philosophy/LumbarStenosis'));
@@ -27,6 +28,7 @@ const PAGES: { path: string; page: React.ComponentType & { preload: () => Promis
   { path: '/credentials', page: Credentials },
   { path: '/global-work', page: GlobalWork },
   { path: '/news', page: News },
+  { path: '/news/monsters-inside-me', page: MonstersInsideMeNews },
   { path: '/services', page: Services },
   { path: '/media', page: Media },
   { path: '/philosophy', page: PhilosophyLanding },
@@ -61,6 +63,7 @@ export const AppRoutes: React.FC = () => (
         <Route path="/credentials" element={<Credentials />} />
         <Route path="/global-work" element={<GlobalWork />} />
         <Route path="/news" element={<News />} />
+        <Route path="/news/monsters-inside-me" element={<MonstersInsideMeNews />} />
         <Route path="/services" element={<Services />} />
         <Route path="/media" element={<Media />} />
         <Route path="/philosophy" element={<PhilosophyLanding />} />

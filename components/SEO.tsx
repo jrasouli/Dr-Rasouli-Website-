@@ -18,9 +18,11 @@ interface SEOProps {
   image?: string;
   /** LCP image to preload, such as the homepage hero AVIF. */
   preloadImage?: string;
+  /** Open Graph type. News posts use "article". */
+  ogType?: 'website' | 'article';
 }
 
-const SEO: React.FC<SEOProps> = ({ title, description, canonicalPath, schema, breadcrumbs, noindex = false, image, preloadImage }) => {
+const SEO: React.FC<SEOProps> = ({ title, description, canonicalPath, schema, breadcrumbs, noindex = false, image, preloadImage, ogType = 'website' }) => {
   const domain = 'https://rasouli-md.com';
   const ogImage = image ?? `${domain}/images/dr-rasouli-og-2026.jpg`;
   const canonicalUrl = canonicalPath ? `${domain}${canonicalPath}` : domain;
@@ -50,7 +52,7 @@ const SEO: React.FC<SEOProps> = ({ title, description, canonicalPath, schema, br
       {noindex && <meta name="robots" content="noindex" />}
       
       {/* Open Graph / Facebook */}
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

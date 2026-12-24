@@ -16,7 +16,7 @@ const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-
 const MONSTERS_INSIDE_ME = {
   id: 'monsters-inside-me',
   promoUrl: 'https://www.instagram.com/reel/DgJXw__No8c/',
-  listingUrl: 'https://www.tvmaze.com/episodes/3814293/monsters-inside-me-9x03-bears-brains-and-an-eye-invader',
+  listingUrl: 'https://www.tvmaze.com/episodes/3860829/monsters-inside-me-9x03-bears-brains-and-an-eye-invader',
   related: [
     {
       outlet: 'ABC7',
