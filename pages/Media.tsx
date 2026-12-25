@@ -16,7 +16,7 @@ const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-
 const MONSTERS_INSIDE_ME = {
   id: 'monsters-inside-me',
   promoUrl: 'https://www.instagram.com/reel/DgJXw__No8c/',
-  listingUrl: 'https://www.tvmaze.com/episodes/3814293/monsters-inside-me-9x03-bears-brains-and-an-eye-invader',
+  listingUrl: 'https://www.tvmaze.com/episodes/3860829/monsters-inside-me-9x03-bears-brains-and-an-eye-invader',
   related: [
     {
       outlet: 'ABC7',
@@ -139,7 +139,7 @@ const Media: React.FC = () => {
             <h3 className="mt-3 text-2xl md:text-3xl font-semibold text-navy-800 leading-tight">Monsters Inside Me</h3>
             <p className="mt-2 text-lg text-navy-800">Season 9, Episode 3, &ldquo;Bears, Brains and an Eye Invader&rdquo;</p>
             <p className="mt-4 max-w-3xl text-slate-700 leading-relaxed">
-              Dr.&nbsp;Rasouli shares the case of a young patient whose suspected brain tumor turned out to be a tapeworm larva, treated at Mount Sinai.
+              Dr.&nbsp;Rasouli shares the case of a young patient whose suspected brain tumor turned out to be a tapeworm.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <ButtonLink href={MONSTERS_INSIDE_ME.promoUrl} className="w-full sm:w-auto">

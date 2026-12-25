@@ -26,6 +26,7 @@
     { "source": "/credentials", "destination": "/credentials/index.html" },
     { "source": "/global-work", "destination": "/global-work/index.html" },
     { "source": "/news", "destination": "/news/index.html" },
+    { "source": "/news/monsters-inside-me", "destination": "/news/monsters-inside-me/index.html" },
     { "source": "/services", "destination": "/services/index.html" },
     { "source": "/media", "destination": "/media/index.html" },
     { "source": "/philosophy", "destination": "/philosophy/index.html" },

@@ -15,6 +15,7 @@ const PAGES = [
   { loc: 'https://rasouli-md.com/credentials', changefreq: 'monthly', priority: '0.9', files: ['pages/Credentials.tsx'] },
   { loc: 'https://rasouli-md.com/global-work', changefreq: 'monthly', priority: '0.7', files: ['pages/GlobalWork.tsx'] },
   { loc: 'https://rasouli-md.com/news', changefreq: 'weekly', priority: '0.8', files: ['pages/News.tsx'] },
+  { loc: 'https://rasouli-md.com/news/monsters-inside-me', changefreq: 'monthly', priority: '0.7', files: ['pages/news/MonstersInsideMe.tsx'] },
   { loc: 'https://rasouli-md.com/media', changefreq: 'monthly', priority: '0.8', files: ['pages/Media.tsx'] },
   { loc: 'https://rasouli-md.com/services', changefreq: 'monthly', priority: '0.9', files: ['pages/Services.tsx'] },
   { loc: 'https://rasouli-md.com/philosophy', changefreq: 'monthly', priority: '0.8', files: ['pages/philosophy/Landing.tsx', 'components/philosophy/schema.ts', 'components/philosophy/ui.tsx'] },
